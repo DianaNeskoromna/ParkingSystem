@@ -1,0 +1,16 @@
+﻿<Project>
+  <ItemGroup>
+    <StaticWebAssetEndpoint Include="_content/ParkingApp_Web/ParkingApp_Web.bundle.scp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\ParkingApp_Web.zzhlz6dkii.bundle.scp.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"1132"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\u0022"},{"Name":"Last-Modified","Value":"Tue, 06 May 2025 17:09:52 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/ParkingApp_Web/ParkingApp_Web.zzhlz6dkii.bundle.scp.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\ParkingApp_Web.zzhlz6dkii.bundle.scp.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"zzhlz6dkii"},{"Name":"integrity","Value":"sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="},{"Name":"label","Value":"_content/ParkingApp_Web/ParkingApp_Web.bundle.scp.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1132"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\u0022"},{"Name":"Last-Modified","Value":"Tue, 06 May 2025 17:09:52 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+  </ItemGroup>
+</Project>

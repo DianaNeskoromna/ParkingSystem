@@ -1,0 +1,324 @@
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model List<ParkingApp_Web.Dto.ParkingSpotDto>
+@inject IHttpContextAccessor HttpContextAccessor
+
+@{
+    var currentUserName = HttpContextAccessor.HttpContext?.User.Identity?.Name;
+    var isAdmin = HttpContextAccessor.HttpContext?.User.IsInRole("admin") ?? false;
+    var assignedSpotNumber = TempData["AssignedSpotNumber"] as string;
+    var assignError = TempData["AssignError"] as string;
+    var createdSpotNumber = TempData["CreatedSpotNumber"] as string;
+    var createdSpotError = TempData["CreatedSpotError"] as string;
+    var deletedSpotNumber = TempData["DeletedSpotNumber"] as string;
+    var deletedSpotError = TempData["DeleteSpotError"] as string;
+}
+
+<div class="flex justify-between items-center mb-4">
+    <h2 class="text-xl font-semibold">Spots</h2>
+    <div class="flex gap-2">
+        <button type="button"
+                onclick="document.getElementById('assignModal').classList.remove('hidden')"
+                class="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-600 text-white text-sm px-4 py-2 rounded shadow transition">
+            <i data-lucide="dice-5" class="w-4 h-4"></i>
+            Assign Random
+        </button>
+        @if (isAdmin)
+        {
+            <form method="post" asp-page-handler="CreateSpot">
+                <button type="submit"
+                        class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-2 rounded shadow transition">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add Spot
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+@if (Model.Any())
+{
+    <div class="overflow-x-auto rounded-lg border border-gray-200 shadow">
+        <table class="min-w-full table-fixed divide-y divide-gray-200 text-sm">
+            <colgroup>
+                <col class="w-1/3" />
+                <col class="w-1/3" />
+                <col class="w-1/3" />
+            </colgroup>
+            <thead class="bg-gray-50 text-left text-xs font-semibold text-gray-700 uppercase">
+            <tr>
+                <th class="px-4 py-3">Spot #</th>
+                <th class="px-4 py-3">Status</th>
+                @if (User.IsInRole("admin"))
+                {
+                    <th class="px-4 py-3 text-right">Actions</th>
+                }
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 bg-white">
+            @foreach (var spot in Model)
+            {
+                <tr class="hover:bg-gray-50 transition animate-fade-in">
+                    <td class="px-4 py-2 font-medium text-gray-800">@spot.SpotNumber</td>
+                    <td class="px-4 py-2">
+                        @switch (spot.Status)
+                        {
+                            case 0:
+                                <span
+                                    class="inline-flex items-center gap-1 rounded bg-green-100 px-2 py-0.5 text-xs text-green-800">
+                                    <i data-lucide="check-circle" class="w-3 h-3"></i> Available
+                                </span>
+                                break;
+                            case 1:
+                                <span
+                                    class="inline-flex items-center gap-1 rounded bg-red-100 px-2 py-0.5 text-xs text-red-800">
+                                    <i data-lucide="slash" class="w-3 h-3"></i> Occupied
+                                </span>
+                                break;
+                            case 2:
+                                <span
+                                    class="inline-flex items-center gap-1 rounded bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800">
+                                    <i data-lucide="wrench" class="w-3 h-3"></i> Maintenance
+                                </span>
+                                break;
+                        }
+                    </td>
+                    <td class="px-4 py-2 text-right">
+                        <div class="flex justify-end gap-2">
+                            @if (User.IsInRole("admin"))
+                            {
+                                @if (spot.Status == 0)
+                                {
+                                    <form method="post" asp-page-handler="SetMaintenance">
+                                        <input type="hidden" name="spotId" value="@spot.Id" />
+                                        <input type="hidden" name="lotId" value="@ViewBag.LotId" />
+                                        <button type="submit"
+                                                class="p-2 rounded bg-yellow-100 text-yellow-700 hover:bg-yellow-200 transition"
+                                                title="To Maintenance">
+                                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                                        </button>
+                                    </form>
+                                }
+                                else if (spot.Status == 2)
+                                {
+                                    <form method="post" asp-page-handler="ReleaseSpot">
+                                        <input type="hidden" name="spotId" value="@spot.Id" />
+                                        <input type="hidden" name="lotId" value="@ViewBag.LotId" />
+                                        <button type="submit"
+                                                class="p-2 rounded bg-green-100 text-green-700 hover:bg-green-200 transition"
+                                                title="Release">
+                                            <i data-lucide="check" class="w-4 h-4"></i>
+                                        </button>
+                                    </form>
+                                }
+                            }
+
+                            @* Complete Occupancy button if status == 1 *@
+                            @if (spot.Status == 1)
+                            {
+                                var activeOccupancy = spot.Occupancies?.FirstOrDefault(o => o.EndTime == null);
+                                var isUserOwner = activeOccupancy?.UserName == currentUserName;
+                                var isButtonEnabled = isAdmin || isUserOwner;
+
+                                var tooltip = isButtonEnabled
+                                    ? "Complete Occupancy"
+                                    : "You can only complete your own occupancy";
+
+                                var buttonClasses = isButtonEnabled
+                                    ? "p-2 rounded bg-blue-100 text-blue-700 hover:bg-blue-200 transition"
+                                    : "p-2 rounded bg-gray-100 text-gray-400 cursor-not-allowed";
+
+                                <form method="post" asp-page-handler="CompleteOccupancy">
+                                    <input type="hidden" name="spotId" value="@spot.Id" />
+                                    <input type="hidden" name="lotId" value="@ViewBag.LotId" />
+                                    <button type="submit"
+                                            class="@buttonClasses"
+                                            title="@tooltip"
+                                            @(isButtonEnabled ? "" : "disabled")>
+                                        <i data-lucide="square-check" class="w-4 h-4"></i>
+                                    </button>
+                                </form>
+                            }
+                            @if (User.IsInRole("admin"))
+                            {
+                                <a asp-page="/SpotDetails" asp-route-lotId="@spot.ParkingLotId" asp-route-spotId="@spot.Id"
+                                   class="p-2 rounded bg-blue-100 text-blue-700 hover:bg-blue-200 transition"
+                                   title="Spot Details">
+                                    <i data-lucide="info" class="w-4 h-4"></i>
+                                </a>
+
+                                var isButtonDeleteEnabled = spot.Status != 1;
+                                var tooltip = isButtonDeleteEnabled
+                                    ? "Delete Spot"
+                                    : "You can only delete not occupied spot";
+
+                                var buttonClasses = isButtonDeleteEnabled
+                                    ? "p-2 rounded bg-red-100 text-red-700 hover:bg-red-200 transition"
+                                    : "p-2 rounded bg-gray-100 text-gray-400 cursor-not-allowed";
+                                <form method="post" asp-page-handler="DeleteSpot">
+                                    <input type="hidden" name="lotId" value="@ViewBag.LotId" />
+                                    <input type="hidden" name="spotId" value="@spot.Id" />
+                                    <input type="hidden" name="spotNumber" value="@spot.SpotNumber" />
+                                    <button type="submit"
+                                            class="@buttonClasses"
+                                            title="@tooltip">
+                                        <i data-lucide="trash" class="w-4 h-4"></i>
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    @if (User.IsInRole("admin"))
+    {
+        <div class="bg-yellow-50 text-yellow-800 px-4 py-3 rounded border border-yellow-200 shadow text-sm">
+            No spots yet. Click “Add Spot” to create your first one.
+        </div>
+    }
+    else
+    {
+        <div class="bg-yellow-50 text-yellow-800 px-4 py-3 rounded border border-yellow-200 shadow text-sm">
+            No spots yet.
+        </div>
+    }
+}
+
+<!-- Assign Modal -->
+<div id="assignModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+    <form method="post"
+          asp-page-handler="AssignRandom"
+          class="bg-white p-6 rounded shadow-lg max-w-sm w-full"
+          onsubmit="document.getElementById('assignModal').classList.add('hidden')">
+        <h3 class="text-lg font-semibold mb-4 text-gray-800">Enter Car Plate Number</h3>
+        <input name="plate"
+               type="text"
+               class="w-full px-3 py-2 border border-gray-300 rounded mb-4 focus:outline-none focus:ring"
+               placeholder="e.g. 123-456-789"
+               required/>
+        <div class="flex justify-end gap-2">
+            <button type="button"
+                    onclick="document.getElementById('assignModal').classList.add('hidden')"
+                    class="px-4 py-2 text-sm bg-gray-200 hover:bg-gray-300 rounded">
+                Cancel
+            </button>
+            <button type="submit"
+                    class="px-4 py-2 text-sm bg-yellow-500 hover:bg-yellow-600 text-white rounded">
+                Assign
+            </button>
+        </div>
+    </form>
+</div>
+
+@if (!string.IsNullOrEmpty(assignedSpotNumber))
+{
+    <div id="assignResultModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-lg font-semibold mb-4 text-green-700">Occupancy Assigned</h3>
+            <p class="text-gray-700 mb-4">
+                Spot <strong>#@assignedSpotNumber</strong> has been successfully assigned.
+            </p>
+            <form method="get">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(assignError))
+{
+    <div id="assignErrorModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-lg font-semibold mb-4 text-red-700">Assignment Error</h3>
+            <p class="text-gray-700 mb-4">@assignError</p>
+            <form method="get">
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(createdSpotNumber))
+{
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-lg font-semibold mb-4 text-green-700">Spot Created</h3>
+            <p class="text-gray-700 mb-4">
+                Spot <strong>#@createdSpotNumber</strong> has been successfully created.
+            </p>
+            <form method="get">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(createdSpotError))
+{
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-lg font-semibold mb-4 text-red-700">Creation Failed</h3>
+            <p class="text-gray-700 mb-4">@createdSpotError</p>
+            <form method="get">
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(deletedSpotNumber))
+{
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-lg font-semibold mb-4 text-green-700">Spot Created</h3>
+            <p class="text-gray-700 mb-4">
+                Spot <strong>#@deletedSpotNumber</strong> has been successfully deleted.
+            </p>
+            <form method="get">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded transition">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrEmpty(deletedSpotError))
+{
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white p-6 rounded shadow-lg max-w-sm w-full text-center">
+            <h3 class="text-lg font-semibold mb-4 text-red-700">Deletion Failed</h3>
+            <p class="text-gray-700 mb-4">@deletedSpotError</p>
+            <form method="get">
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded transition">
+                    Close
+                </button>
+            </form>
+        </div>
+    </div>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        lucide.createIcons();
+    });
+</script>

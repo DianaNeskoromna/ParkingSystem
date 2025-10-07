@@ -1,0 +1,157 @@
+@page "{lotId:int}/{spotId:int}"
+@using Microsoft.AspNetCore.Html
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ParkingApp_Web.Pages.SpotDetailsModel
+@{
+    ViewData["Title"] = "Spot Details";
+    var history = ViewData["HistoryPoints"]?.ToString() ?? "[]";
+}
+
+@functions {
+    IHtmlContent StatusTag(int status)
+    {
+        return status switch
+        {
+            0 => new HtmlString("<span class='inline-flex items-center gap-1 rounded bg-green-100 px-2 py-0.5 text-xs text-green-800'><i data-lucide='check-circle' class='w-3 h-3'></i> Available</span>"),
+            1 => new HtmlString("<span class='inline-flex items-center gap-1 rounded bg-red-100 px-2 py-0.5 text-xs text-red-800'><i data-lucide='slash' class='w-3 h-3'></i> Occupied</span>"),
+            2 => new HtmlString("<span class='inline-flex items-center gap-1 rounded bg-yellow-100 px-2 py-0.5 text-xs text-yellow-800'><i data-lucide='wrench' class='w-3 h-3'></i> Maintenance</span>"),
+            _ => new HtmlString("<span class='text-gray-500'>Unknown</span>")
+        };
+    }
+}
+
+<div class="container mx-auto px-4">
+    <div class="flex items-center justify-between my-6">
+        <h1 class="text-2xl font-bold">🚗 Spot @Model.Spot?.SpotNumber Details</h1>
+        <a asp-page="/LotDetails" asp-route-id="@Model.Spot?.ParkingLotId" class="text-blue-600 hover:underline text-sm">← Back to Lot</a>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+        <div class="bg-white p-4 rounded-lg shadow max-h-[500px] overflow-y-auto">
+            <h2 class="text-lg font-semibold mb-3">🧾 Occupancy History</h2>
+            @if (Model.Occupancies == null || !Model.Occupancies.Any())
+            {
+                <div class="text-center text-gray-500 bg-gray-50 p-4 rounded border border-gray-200 shadow">
+                    No occupancy history available.
+                </div>
+            }
+            else
+            {
+                <div class="space-y-4">
+                    @foreach (var item in Model.Occupancies)
+                    {
+                        <div class="border border-gray-200 rounded-lg p-4 shadow-sm bg-gray-50">
+                            <div class="text-sm text-gray-700 font-semibold mb-1">Car: @item.CarPlateNumber</div>
+                            <div class="text-sm text-gray-600 mb-1">Start: @item.StartTime.ToString("g")</div>
+                            <div class="text-sm text-gray-600 mb-1">End: @(item.EndTime?.ToString("g") ?? "Active")</div>
+                            <div class="text-sm text-gray-600 mb-1">Cost: @item.Cost?.ToString("C")</div>
+                            <div class="text-sm text-gray-600">User: @item.UserName</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow max-h-[500px] overflow-y-auto">
+            <h2 class="text-lg font-semibold mb-3">🔧 Status Change History</h2>
+            @if (Model.History == null || !Model.History.Any())
+            {
+                <div class="text-center text-gray-500 bg-gray-50 p-4 rounded border border-gray-200 shadow">
+                    No status change history.
+                </div>
+            }
+            else
+            {
+                <div class="space-y-4">
+                    @foreach (var h in Model.History)
+                    {
+                        <div class="border border-gray-200 rounded-lg p-4 shadow-sm bg-gray-50">
+                            <div class="text-sm text-gray-600 mb-1"><strong>From:</strong> @StatusTag(h.OldStatus)</div>
+                            <div class="text-sm text-gray-600 mb-1"><strong>To:</strong> @StatusTag(h.NewStatus)</div>
+                            <div class="text-sm text-gray-500">Changed at: @h.ChangeDate.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+
+
+    @if (Model.History != null && Model.History.Any())
+    {
+        <div class="bg-white p-4 rounded-lg shadow mb-12">
+            <h2 class="text-lg font-semibold mb-3 text-center">📈 Status Timeline</h2>
+            <canvas id="statusTimelineChart" height="100"></canvas>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const raw = @Html.Raw(history);
+
+            const labels = raw.map(x => new Date(x.ChangeDate).toLocaleString());
+            const data = raw.map(x => x.NewStatus);
+
+            new Chart(document.getElementById("statusTimelineChart"), {
+                type: "line",
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: "Status over time",
+                        data: data,
+                        fill: false,
+                        stepped: true,
+                        borderColor: "#f87171",
+                        backgroundColor: "#fee2e2",
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            ticks: {
+                                callback: function(value) {
+                                    const map = { 0: "Available", 1: "Occupied", 2: "Maintenance" };
+                                    return map[value] ?? value;
+                                },
+                                stepSize: 1
+                            },
+                            suggestedMin: -0.5,
+                            suggestedMax: 2.5,
+                            title: {
+                                display: true,
+                                text: 'Status'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                autoSkip: true,
+                                maxRotation: 30,
+                                minRotation: 0
+                            },
+                            title: {
+                                display: true,
+                                text: 'Change Time'
+                            }
+                        }
+                    },
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const map = { 0: "Available", 1: "Occupied", 2: "Maintenance" };
+                                    return map[context.raw] ?? context.raw;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

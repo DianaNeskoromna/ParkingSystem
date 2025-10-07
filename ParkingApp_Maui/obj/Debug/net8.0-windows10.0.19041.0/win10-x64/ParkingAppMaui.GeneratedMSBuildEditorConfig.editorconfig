@@ -1,0 +1,95 @@
+is_global = true
+build_property.TargetFramework = net8.0-windows10.0.19041.0
+build_property.TargetPlatformMinVersion = 10.0.17763.0
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 9A19103F-16F7-4668-BE54-9A1E7A4F7556
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = ParkingAppMaui
+build_property.ProjectDir = C:\My\programovani\C#\Project2csharp\ParkingApp_Maui\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTAotOptimizerEnabled = true
+build_property.CsWinRTAotExportsEnabled = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptIn = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptOut = 
+build_property.CsWinRTCcwLookupTableGeneratorEnabled = true
+build_property.CsWinRTMergeReferencedActivationFactories = 
+build_property.CsWinRTAotWarningLevel = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/CreateLotDialog.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.CreateLotDialog.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\CreateLotDialog.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\CreateLotDialog.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/EditParkingLotDialog.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.EditParkingLotDialog.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\EditParkingLotDialog.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\EditParkingLotDialog.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/LotHistoryPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.LotHistoryPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\LotHistoryPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\LotHistoryPage.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/LotOccupancyPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.LotOccupancyPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\LotOccupancyPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\LotOccupancyPage.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/LotsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.LotsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\LotsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\LotsPage.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/SpotHistoryPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.SpotHistoryPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\SpotHistoryPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\SpotHistoryPage.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/SpotOccupancyPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.SpotOccupancyPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\SpotOccupancyPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\SpotOccupancyPage.xaml
+
+[C:/My/programovani/C\#/Project2csharp/ParkingApp_Maui/Views/SpotsPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = ParkingAppMaui.Views.SpotsPage.xaml
+build_metadata.AdditionalFiles.TargetPath = Views\SpotsPage.xaml
+build_metadata.AdditionalFiles.RelativePath = Views\SpotsPage.xaml

@@ -1,0 +1,88 @@
+{
+  "Version": 1,
+  "ManifestType": "Build",
+  "Endpoints": [
+    {
+      "Route": "ParkingApp_Web.styles.css",
+      "AssetFile": "ParkingApp_Web.styles.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1132"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 06 May 2025 17:09:52 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="
+        }
+      ]
+    },
+    {
+      "Route": "ParkingApp_Web.zzhlz6dkii.styles.css",
+      "AssetFile": "ParkingApp_Web.styles.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1132"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 06 May 2025 17:09:52 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zzhlz6dkii"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="
+        },
+        {
+          "Name": "label",
+          "Value": "ParkingApp_Web.styles.css"
+        }
+      ]
+    }
+  ]
+}

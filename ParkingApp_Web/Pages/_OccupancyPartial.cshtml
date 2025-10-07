@@ -1,0 +1,50 @@
+@model List<ParkingApp_Web.Dto.OccupancyDto>
+@using System.Text.Json
+
+@{
+    var groupedByDate = Model
+        .Where(o => o.StartTime != default)
+        .GroupBy(o => o.StartTime.Date)
+        .OrderBy(g => g.Key)
+        .Select(g => new
+        {
+            Date = g.Key.ToString("yyyy-MM-dd"),
+            Count = g.Count(),
+            TotalCost = g.Sum(x => x.Cost ?? 0)
+        }).ToList();
+
+    var plateFrequency = Model
+        .Where(o => !string.IsNullOrWhiteSpace(o.CarPlateNumber))
+        .GroupBy(o => o.CarPlateNumber)
+        .OrderByDescending(g => g.Count())
+        .Take(10)
+        .Select(g => new { Plate = g.Key, Count = g.Count() })
+        .ToList();
+}
+
+<div class="mb-8">
+    <h2 class="text-xl font-semibold mb-4 text-center">Occupancy Statistics</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center text-gray-500 bg-gray-50 p-6 rounded border border-gray-200 shadow">
+            No Occupancy & Maintenance Statistics data available.
+        </div>
+    }
+    else
+    {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Doughnut: Revenue by time of day -->
+            <div class="bg-white p-4 shadow rounded-lg">
+                <h3 class="text-md font-semibold mb-2 text-center">💸 Revenue by Time of Day</h3>
+                <canvas id="revenueByTime" height="200"></canvas>
+            </div>
+
+            <!-- Line: Activity per hour -->
+            <div class="bg-white p-4 shadow rounded-lg">
+                <h3 class="text-md font-semibold mb-2 text-center">📈 Activity by Hour</h3>
+                <canvas id="activityByHour" height="200"></canvas>
+            </div>
+        </div>
+    }
+</div>

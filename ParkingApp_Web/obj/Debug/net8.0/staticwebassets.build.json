@@ -1,0 +1,220 @@
+{
+  "Version": 1,
+  "Hash": "jfDtHDvYsTRIEEGbEXYElckLsB/ehsvBMO+02gWk/3g=",
+  "Source": "ParkingApp_Web",
+  "BasePath": "_content/ParkingApp_Web",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": [
+    {
+      "Identity": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ParkingApp_Web.styles.css",
+      "SourceId": "ParkingApp_Web",
+      "SourceType": "Computed",
+      "ContentRoot": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\",
+      "BasePath": "_content/ParkingApp_Web",
+      "RelativePath": "ParkingApp_Web#[.{fingerprint}]?.styles.css",
+      "AssetKind": "All",
+      "AssetMode": "CurrentProject",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "ScopedCss",
+      "AssetTraitValue": "ApplicationBundle",
+      "Fingerprint": "zzhlz6dkii",
+      "Integrity": "oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ParkingApp_Web.styles.css"
+    },
+    {
+      "Identity": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ParkingApp_Web.bundle.scp.css",
+      "SourceId": "ParkingApp_Web",
+      "SourceType": "Computed",
+      "ContentRoot": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\",
+      "BasePath": "_content/ParkingApp_Web",
+      "RelativePath": "ParkingApp_Web#[.{fingerprint}]!.bundle.scp.css",
+      "AssetKind": "All",
+      "AssetMode": "Reference",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "ScopedCss",
+      "AssetTraitValue": "ProjectBundle",
+      "Fingerprint": "zzhlz6dkii",
+      "Integrity": "oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ParkingApp_Web.bundle.scp.css"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "ParkingApp_Web.bundle.scp.css",
+      "AssetFile": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ParkingApp_Web.bundle.scp.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1132"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 06 May 2025 17:09:52 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="
+        }
+      ]
+    },
+    {
+      "Route": "ParkingApp_Web.styles.css",
+      "AssetFile": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ParkingApp_Web.styles.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1132"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 06 May 2025 17:09:52 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="
+        }
+      ]
+    },
+    {
+      "Route": "ParkingApp_Web.zzhlz6dkii.bundle.scp.css",
+      "AssetFile": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\ParkingApp_Web.bundle.scp.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1132"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 06 May 2025 17:09:52 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zzhlz6dkii"
+        },
+        {
+          "Name": "label",
+          "Value": "ParkingApp_Web.bundle.scp.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="
+        }
+      ]
+    },
+    {
+      "Route": "ParkingApp_Web.zzhlz6dkii.styles.css",
+      "AssetFile": "C:\\My\\programovani\\C#\\Project3c\\ParkingApp_Web\\obj\\Debug\\net8.0\\scopedcss\\bundle\\ParkingApp_Web.styles.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "1132"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 06 May 2025 17:09:52 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "zzhlz6dkii"
+        },
+        {
+          "Name": "label",
+          "Value": "ParkingApp_Web.styles.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-oQYFiv0mbNi7xbcGr9vwH6RA8MFXkDwYgJfqj/54h6I="
+        }
+      ]
+    }
+  ]
+}

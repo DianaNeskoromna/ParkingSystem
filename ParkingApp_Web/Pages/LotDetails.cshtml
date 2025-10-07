@@ -1,0 +1,151 @@
+@page "{id:int}"
+@using System.Text.Json
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model ParkingApp_Web.Pages.LotDetailsModel
+@{
+    ViewData["Title"] = "Lot Details";
+    var revenueByPeriod = ViewData["RevenueByPeriod"]?.ToString() ?? "{}";
+    var occupiedByHour = ViewData["OccupiedByHour"]?.ToString() ?? "[]";
+    var maintenanceByHour = ViewData["MaintenanceByHour"]?.ToString() ?? "[]";
+}
+
+<div class="container">
+    <div class="flex items-center justify-between mb-4 my-6">
+        <h1 class="text-2xl font-bold">Parking Lot: @Model.Lot.Name</h1>
+        <a asp-page="/Index" class="text-blue-600 hover:underline text-md-center">← Back to list</a>
+    </div>
+
+
+    <div class="mb-6 border-b border-gray-200">
+        <nav class="-mb-px flex space-x-4" id="tab-nav">
+            <button
+                class="tab-btn px-4 py-2 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:border-blue-500 focus:outline-none"
+                data-tab="spots">Spots
+            </button>
+            @if (User.IsInRole("admin"))
+            {
+                <button
+                    class="tab-btn px-4 py-2 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:border-blue-500 focus:outline-none"
+                    data-tab="occupancy">Occupancy & Maintenance Statistics
+                </button>
+                <button
+                    class="tab-btn px-4 py-2 text-sm font-medium text-gray-600 border-b-2 border-transparent hover:border-blue-500 focus:outline-none"
+                    data-tab="history">History
+                </button>
+            }
+        </nav>
+    </div>
+
+    <div id="tab-content">
+        <div class="tab-panel" data-tab="spots">
+            @await Html.PartialAsync("_SpotsPartial", Model.Spots)
+        </div>
+        @if (User.IsInRole("admin"))
+        {
+            <div class="tab-panel hidden" data-tab="occupancy">
+                @await Html.PartialAsync("_OccupancyPartial", Model.Occupancies)
+            </div>
+            <div class="tab-panel hidden" data-tab="history">
+                @await Html.PartialAsync("_HistoryPartial", Model.History)
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabs = document.querySelectorAll('.tab-btn');
+            const panels = document.querySelectorAll('.tab-panel');
+
+            function activateTab(target) {
+                tabs.forEach(t => t.classList.remove('border-blue-500', 'text-blue-600'));
+                panels.forEach(p => p.classList.add('hidden'));
+
+                document.querySelector(`.tab-btn[data-tab="${target}"]`)?.classList.add('border-blue-500', 'text-blue-600');
+                document.querySelector(`.tab-panel[data-tab="${target}"]`)?.classList.remove('hidden');
+            }
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+            });
+
+            // Init first tab
+            activateTab("spots");
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const revenueByPeriod = @Html.Raw(revenueByPeriod);
+            const occupiedByHour = @Html.Raw(occupiedByHour);
+            const maintenanceByHour = @Html.Raw(maintenanceByHour);
+
+            const revLabels = Object.keys(revenueByPeriod);
+            const revData = Object.values(revenueByPeriod);
+
+            new Chart(document.getElementById("revenueByTime"), {
+                type: "doughnut",
+                data: {
+                    labels: revLabels,
+                    datasets: [{
+                        data: revData,
+                        backgroundColor: ["#1e3a8a", "#0284c7", "#10b981", "#f59e0b"],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "bottom" },
+                        tooltip: {
+                            callbacks: {
+                                label: ctx => `${ctx.label}: $${ctx.raw.toFixed(2)}`
+                            }
+                        }
+                    }
+                }
+            });
+
+            const hours = [...Array(24).keys()].map(h => h.toString().padStart(2, '0') + ":00");
+
+            new Chart(document.getElementById("activityByHour"), {
+                type: "line",
+                data: {
+                    labels: hours,
+                    datasets: [
+                        {
+                            label: "Occupied",
+                            data: occupiedByHour,
+                            borderColor: "#ef4444",
+                            backgroundColor: "#fee2e2",
+                            tension: 0.3,
+                            fill: true
+                        },
+                        {
+                            label: "Maintenance",
+                            data: maintenanceByHour,
+                            borderColor: "#facc15",
+                            backgroundColor: "#fef3c7",
+                            tension: 0.3,
+                            fill: true
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { position: "bottom" }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            stepSize: 1
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

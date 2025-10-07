@@ -1,0 +1,42 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkingAppMaui.Views.CreateLotDialog"
+             xmlns:behaviors="clr-namespace:ParkingAppMaui.Utils"
+             Title="Create Parking Lot"
+             Padding="20">
+
+    <VerticalStackLayout Spacing="15">
+        <Label Text="Create parking lot" FontSize="20" FontAttributes="Bold" />
+
+        <Entry Placeholder="Name" Text="{Binding Name}" />
+        <Entry Placeholder="Latitude" Text="{Binding Latitude}" Keyboard="Numeric">
+            <Entry.Behaviors>
+                <behaviors:NumericEntryBehavior />
+            </Entry.Behaviors>
+        </Entry>
+        <Entry Placeholder="Longitude" Text="{Binding Longitude}" Keyboard="Numeric">
+            <Entry.Behaviors>
+                <behaviors:NumericEntryBehavior />
+            </Entry.Behaviors>
+        </Entry>
+        <Entry Placeholder="Hourly rate (CZK/h)" Text="{Binding HourlyRate}" Keyboard="Numeric">
+            <Entry.Behaviors>
+                <behaviors:NumericEntryBehavior />
+            </Entry.Behaviors>
+        </Entry>
+
+        <Button Text="Cancel"
+                BackgroundColor="LightGray"
+                TextColor="Black"
+                HorizontalOptions="Center"
+                WidthRequest="400"
+                Command="{Binding CancelCommand}" />
+        
+        <Button Text="Save"
+                BackgroundColor="#5E35B1"
+                TextColor="White"
+                HorizontalOptions="Center"
+                WidthRequest="400"
+                Command="{Binding SaveCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,97 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkingAppMaui.Views.SpotsPage"
+             x:Name="Page"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+
+        <HorizontalStackLayout Grid.Row="0" Spacing="10" HorizontalOptions="Center">
+            <Button Text="Assign random available spot"
+                    Command="{Binding AssignRandomCommand}"
+                    BackgroundColor="#4CAF50"
+                    IsEnabled="{Binding HasSpots}"
+                    TextColor="White"
+                    CornerRadius="10" />
+
+            <Button Text="Create spot"
+                    Command="{Binding CreateSpotCommand}"
+                    BackgroundColor="#03A9F4"
+                    TextColor="White"
+                    CornerRadius="10" />
+        </HorizontalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Spots}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="No spots."
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Padding="10" Margin="0" CornerRadius="10">
+                        <Grid ColumnDefinitions="*, Auto, Auto, Auto, Auto" ColumnSpacing="10">
+
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <Label Text="{Binding SpotNumber}" FontSize="16" FontAttributes="Bold" />
+                                <Label Text="{Binding Status, Converter={StaticResource StatusToNameConverter}}"
+                                       FontSize="14"
+                                       TextColor="Gray" />
+                            </VerticalStackLayout>
+
+                            <Button Grid.Column="1"
+                                    Text="Complete"
+                                    Command="{Binding BindingContext.CompleteSpotCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding Status, Converter={StaticResource IsOccupiedConverter}}"
+                                    BackgroundColor="#FF9800"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="6"
+                                    VerticalOptions="Center" />
+
+                            <Button Grid.Column="2"
+                                    Text="{Binding Status, Converter={StaticResource StatusToTextConverter}}"
+                                    Command="{Binding BindingContext.ToggleMaintenanceCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding Status, Converter={StaticResource StatusToButtonEnabledConverter}}"
+                                    BackgroundColor="#673AB7"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="6"
+                                    VerticalOptions="Center" />
+                            
+                            <Button Grid.Column="3"
+                                    Text="History"
+                                    Command="{Binding BindingContext.ViewSpotHistoryCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#9E9E9E"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="6"
+                                    VerticalOptions="Center" />
+
+                            <Button Grid.Column="4"
+                                    Text="Occupancy"
+                                    Command="{Binding BindingContext.ViewSpotOccupancyCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#607D8B"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="6"
+                                    VerticalOptions="Center" />
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,85 @@
+@page
+@model ParkingApp_Web.Pages.StatsModel
+@{
+    ViewData["Title"] = "Parking Statistics";
+    var revenue = ViewData["RevenueByHour"]?.ToString() ?? "{}";
+    var occupied = ViewData["OccupiedByHour"]?.ToString() ?? "{}";
+    var maintenance = ViewData["MaintenanceByHour"]?.ToString() ?? "{}";
+}
+
+<div class="container mx-auto px-4">
+    <div class="flex items-center justify-between my-6">
+        <h1 class="text-2xl font-bold text-center">📊 Parking Statistics</h1>
+        <a asp-page="/Index" class="text-blue-600 hover:underline left-6 top-6 text-sm">
+            ← Back to list
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h2 class="text-lg font-semibold mb-2 text-center">💰 Revenue by Hour</h2>
+            <canvas id="revenueChart" height="240"></canvas>
+        </div>
+
+        <div class="bg-white p-4 rounded-lg shadow">
+            <h2 class="text-lg font-semibold mb-2 text-center">🚗 Occupied / 🛠 Maintenance by Hour</h2>
+            <canvas id="activityChart" height="240"></canvas>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const revenue = @Html.Raw(revenue);
+            const occupied = @Html.Raw(occupied);
+            const maintenance = @Html.Raw(maintenance);
+
+            const hours = Object.keys(revenue).map(Number).sort((a, b) => a - b).map(h => h.toString().padStart(2, '0') + ":00");
+
+            const revenueData = Object.values(revenue);
+            const occupiedData = Object.values(occupied);
+            const maintenanceData = Object.values(maintenance);
+
+            new Chart(document.getElementById("revenueChart"), {
+                type: 'bar',
+                data: {
+                    labels: hours,
+                    datasets: [{
+                        label: "Revenue",
+                        data: revenueData,
+                        backgroundColor: "#4ade80",
+                        borderColor: "#16a34a",
+                        borderWidth: 1
+                    }]
+                }
+            });
+
+            new Chart(document.getElementById("activityChart"), {
+                type: "line",
+                data: {
+                    labels: hours,
+                    datasets: [
+                        {
+                            label: "Occupied",
+                            data: occupiedData,
+                            borderColor: "#f87171",
+                            backgroundColor: "#fee2e2",
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: "Maintenance",
+                            data: maintenanceData,
+                            borderColor: "#facc15",
+                            backgroundColor: "#fef3c7",
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                }
+            });
+        });
+    </script>
+}

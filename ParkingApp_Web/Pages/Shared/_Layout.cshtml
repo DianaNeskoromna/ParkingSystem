@@ -1,0 +1,96 @@
+﻿@{
+    var hideNavbar = Context.Request.Path.StartsWithSegments("/Login")
+                     || Context.Request.Path.StartsWithSegments("/Register");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - ParkingApp_Web</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/ParkingApp_Web.styles.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/css/custom.css" />
+</head>
+<script src="~/js/auth-guard.js"></script>
+<body class="bg-gray-100">
+@* === HEADER === *@
+@if (!hideNavbar)
+{
+    <header>
+    <nav class="bg-white border-b border-gray-200 shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <!-- Left: Brand -->
+            <a asp-page="/Index" class="text-xl font-bold text-gray-800 hover:text-blue-600 transition">
+                ParkingApp_Web
+            </a>
+
+            <!-- Center: Navigation -->
+            <div class="flex gap-6">
+                @if (User.IsInRole("admin"))
+                {
+                    <a asp-page="/Stats" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+                        📈 Occupancy & Maintenance Statistics
+                    </a>
+                }
+            </div>
+
+            <!-- Right: User Info -->
+            <div class="flex items-center gap-4">
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <span class="text-gray-700 font-medium">@User.Identity.Name</span>
+                    <form method="get" asp-page="/Logout">
+                        <button type="submit"
+                                class="flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium shadow transition">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none"
+                                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1m0-5V7m0 0V6a2 2 0 00-2-2H7a2 2 0 00-2 2v12a2 2 0 002 2h4a2 2 0 002-2v-1" />
+                            </svg>
+                            Logout
+                        </button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-page="/Login" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+                        Login
+                    </a>
+                    <a asp-page="/Register" class="text-sm font-medium text-gray-700 hover:text-blue-600 transition">
+                        Register
+                    </a>
+                }
+            </div>
+        </div>
+    </nav>
+</header>
+}
+
+@* === CONTENT === *@
+<div>
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+@* === FOOTER === *@
+@* <footer class="border-top footer text-muted mt-auto"> *@
+@*     <div class="container"> *@
+@*         &copy; 2025 - ParkingApp_Web *@
+@*     </div> *@
+@* </footer> *@
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

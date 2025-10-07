@@ -1,0 +1,68 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkingAppMaui.Views.SpotOccupancyPage"
+             x:Name="Page"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+
+        <Label Grid.Row="0"
+               Text=""
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Occupancies}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="No occupancy."
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" CornerRadius="8">
+                        <Grid ColumnDefinitions="*, Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Padding="10" Spacing="4">
+                                <Label Text="{Binding CarPlateNumber, StringFormat='Plate number: {0}'}"
+                                       FontAttributes="Bold"
+                                       FontSize="16" />
+                                
+                                <Label Text="{Binding Cost, StringFormat='Cost: {0} CZK'}"
+                                       FontAttributes="Bold"
+                                       FontSize="16" />
+
+                                <Label
+                                    Text="{Binding StartTime, Converter={StaticResource NullableUtcToLocalTimeConverter}, StringFormat='Started at: {0:yyyy-MM-dd HH:mm}'}"
+                                    FontSize="14"
+                                    TextColor="Gray" />
+
+                                <Label
+                                    Text="{Binding EndTime, Converter={StaticResource NullableUtcToLocalTimeConverter}, StringFormat='Ended at: {0:yyyy-MM-dd HH:mm}'}"
+                                    FontSize="14"
+                                    TextColor="Gray" />
+                            </VerticalStackLayout>
+                            
+                            <Button Grid.Column="1"
+                                    Text="Complete"
+                                    Command="{Binding BindingContext.CompleteSpotCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    IsVisible="{Binding EndTime, Converter={StaticResource IsEndTimeNullConverter}}"
+                                    BackgroundColor="#FF9800"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="6"
+                                    VerticalOptions="Center" />
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

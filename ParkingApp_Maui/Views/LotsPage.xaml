@@ -1,0 +1,101 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkingAppMaui.Views.LotsPage"
+             x:Name="Page"
+             Title="Parking Lots">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+
+        <Button Grid.Row="0"
+                Text="Create new lot"
+                Command="{Binding CreateLotCommand}"
+                HorizontalOptions="Center"
+                WidthRequest="200"
+                BackgroundColor="#5E35B1"
+                TextColor="White"
+                CornerRadius="12" />
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Lots}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame CornerRadius="10" Padding="10" Margin="0,5">
+                        <Grid ColumnDefinitions="*, Auto, Auto, Auto, Auto" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="4" ColumnSpacing="10">
+                            <Label Grid.Row="0" Grid.Column="0" Text="{Binding Name}" FontSize="18" FontAttributes="Bold" />
+                            <Label Grid.Row="1" Grid.Column="0" FontSize="14">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="Lat: {0}">
+                                        <Binding Path="Latitude" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                            <Label Grid.Row="2" Grid.Column="0" FontSize="14">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="Lng: {0}">
+                                        <Binding Path="Longitude" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+                            <Label Grid.Row="3" Grid.Column="0" FontSize="14">
+                                <Label.Text>
+                                    <MultiBinding StringFormat="Rate: {0} CZK/h">
+                                        <Binding Path="HourlyRate" />
+                                    </MultiBinding>
+                                </Label.Text>
+                            </Label>
+
+                            <Button Grid.RowSpan="4" Grid.Column="1"
+                                    Text="History"
+                                    Command="{Binding BindingContext.ShowHistoryCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#9E9E9E"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="8"
+                                    HeightRequest="48"
+                                    VerticalOptions="Center" />
+
+                            <Button Grid.RowSpan="4" Grid.Column="2"
+                                    Text="Occupancy"
+                                    Command="{Binding BindingContext.ShowOccupancyCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#607D8B"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="8"
+                                    HeightRequest="48"
+                                    VerticalOptions="Center" />
+                            
+                            <Button Grid.RowSpan="4" Grid.Column="3"
+                                    Text="Show"
+                                    Command="{Binding BindingContext.ShowSpotsCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#03A9F4"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="8"
+                                    HeightRequest="48"
+                                    VerticalOptions="Center" />
+
+                            <Button Grid.RowSpan="4" Grid.Column="4"
+                                    Text="Update"
+                                    Command="{Binding BindingContext.UpdateLotCommand, Source={x:Reference Page}}"
+                                    CommandParameter="{Binding .}"
+                                    BackgroundColor="#5E35B1"
+                                    TextColor="White"
+                                    Padding="10,4"
+                                    CornerRadius="8"
+                                    HeightRequest="48"
+                                    VerticalOptions="Center" />
+                        </Grid>
+                    </Frame>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

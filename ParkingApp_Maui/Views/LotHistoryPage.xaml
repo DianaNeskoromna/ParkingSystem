@@ -1,0 +1,55 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ParkingAppMaui.Views.LotHistoryPage"
+             x:Name="Page"
+             Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*" Padding="20" RowSpacing="20">
+        
+        <Label Grid.Row="0"
+               Text=""
+               FontSize="20"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+        
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Histories}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+            <CollectionView.EmptyView>
+                <Label Text="No history."
+                       FontSize="16"
+                       TextColor="Gray"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Margin="0,5" CornerRadius="8">
+                        <VerticalStackLayout Padding="10" Spacing="4">
+                            <Label Text="{Binding ParkingSpot.SpotNumber, StringFormat='Parking spot: {0}'}"
+                                   FontAttributes="Bold"
+                                   FontSize="16" />
+
+                            <Label>
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="From: " />
+                                        <Span Text="{Binding OldStatus, Converter={StaticResource StatusToNameConverter}}" FontAttributes="Bold" />
+                                        <Span Text="  →  To: " />
+                                        <Span Text="{Binding NewStatus, Converter={StaticResource StatusToNameConverter}}" FontAttributes="Bold" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                            <Label Text="{Binding ChangeDate, Converter={StaticResource NullableUtcToLocalTimeConverter}, StringFormat='Changed at: {0:yyyy-MM-dd HH:mm}'}"
+                                   FontSize="12"
+                                   TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

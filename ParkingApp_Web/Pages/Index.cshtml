@@ -1,0 +1,195 @@
+﻿@page
+@model ParkingApp_Web.Pages.IndexModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+    }
+
+    #map {
+        height: 100vh;
+        width: 100%;
+        z-index: 0;
+        position: relative;
+    }
+
+    .highlight-card {
+        background-color: #fef9c3 !important;
+        transition: background-color 0.2s ease-in-out;
+    }
+</style>
+
+<div class="flex h-screen w-screen">
+    <!-- Sidebar with cards -->
+    <div class="w-full max-w-sm bg-white shadow-lg overflow-y-auto p-4 space-y-4">
+        <h2 class="text-xl font-bold mb-2">Parking Lots</h2>
+        @if (User.IsInRole("admin"))
+        {
+            <button onclick="openLotDialog()"
+                    class="block w-full bg-blue-600 text-white text-sm font-medium px-4 py-2 rounded hover:bg-blue-700 transition text-center mb-4">
+                + Create New Lot
+            </button>
+        }
+        @foreach (var lot in Model.Lots)
+        {
+            <div id="card-@lot.Id"
+                 class="relative rounded-lg border border-gray-200 p-4 shadow hover:shadow-md cursor-pointer transition"
+                 data-id="@lot.Id">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-lg font-semibold">@lot.Name</h3>
+                    
+                    <div class="flex gap-2">
+                        @if (User.IsInRole("admin"))
+                        {
+                            <button type="button"
+                                    onclick='openLotDialog(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(lot)))'
+                                    class="text-blue-600 hover:text-blue-800">
+                                <i data-lucide="edit" class="w-5 h-5" data-tooltip="Edit lot"></i>
+                            </button>
+                        }
+                        <a asp-page="/LotDetails" asp-route-id="@lot.Id"
+                           class="text-gray-700 hover:text-gray-900" title="Open details">
+                            <i data-lucide="external-link" class="w-5 h-5" data-tooltip="Details"></i>
+                        </a>
+                    </div>
+                </div>
+                <p class="text-sm font-medium">Hourly Rate: @(lot.HourlyRate.ToString("F2")) Kč</p>
+            </div>
+        }
+    </div>
+
+    <!-- Map area -->
+    <div id="map"></div>
+</div>
+
+@await Html.PartialAsync("_LotDialogPartial")
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const lots = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Lots));
+
+            let defaultLat = 50.0755;
+            let defaultLng = 14.4378;
+
+            if (lots.length > 0) {
+                defaultLat = lots[0].Latitude;
+                defaultLng = lots[0].Longitude;
+            }
+
+            const map = L.map('map').setView([defaultLat, defaultLng], 14);
+
+            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                attribution: '&copy; OpenStreetMap & Carto'
+            }).addTo(map);
+
+            const blueIcon = new L.Icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-blue.png',
+                shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            const redIcon = new L.Icon({
+                iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-red.png',
+                shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41]
+            });
+
+            const markers = [];
+
+            lots.forEach((lot, index) => {
+                const marker = L.marker([lot.Latitude, lot.Longitude], {
+                    icon: blueIcon,
+                    riseOnHover: true
+                }).addTo(map)
+                    .bindPopup(`<strong>${lot.Name}</strong>`);
+
+                marker.on('mouseover', () => {
+                    document.getElementById(`card-${lot.Id}`)?.classList.add('highlight-card');
+                    marker.setIcon(redIcon);
+                });
+
+                marker.on('mouseout', () => {
+                    document.getElementById(`card-${lot.Id}`)?.classList.remove('highlight-card');
+                    marker.setIcon(blueIcon);
+                });
+
+                markers.push(marker);
+            });
+
+            const cards = document.querySelectorAll('[data-id]');
+            cards.forEach(card => {
+                const id = card.dataset.id;
+                const lotIndex = lots.findIndex(l => l.Id == id);
+                const marker = markers[lotIndex];
+
+                card.addEventListener('mouseover', () => {
+                    marker?.setIcon(redIcon);
+                    card.classList.add('highlight-card');
+                });
+
+                card.addEventListener('mouseout', () => {
+                    marker?.setIcon(blueIcon);
+                    card.classList.remove('highlight-card');
+                });
+
+                card.addEventListener('click', () => {
+                    marker.openPopup();
+                    map.setView(marker.getLatLng(), 15);
+                });
+            });
+
+            lucide.createIcons();
+            document.querySelectorAll('[data-lucide]').forEach(el => {
+                const tooltip = el.getAttribute('data-tooltip');
+                const svg = el.querySelector('svg');
+                if (tooltip && svg) {
+                    const titleTag = document.createElementNS("http://www.w3.org/2000/svg", "title");
+                    titleTag.textContent = tooltip;
+                    svg.appendChild(titleTag);
+                }
+            });
+        });
+
+        function openLotDialog(lot = null) {
+            document.getElementById('lotDialogOverlay').classList.remove('hidden');
+            document.getElementById('lotDialog').classList.remove('hidden');
+
+            if (lot) {
+                document.getElementById('lotDialogTitle').innerText = 'Update Lot';
+                document.getElementById('lotId').value = lot.Id;
+                document.getElementById('lotName').value = lot.Name;
+                document.getElementById('lotLat').value = lot.Latitude;
+                document.getElementById('lotLng').value = lot.Longitude;
+                document.getElementById('lotRate').value = lot.HourlyRate;
+            } else {
+                document.getElementById('lotDialogTitle').innerText = 'Create Lot';
+                document.getElementById('lotId').value = 0;
+                document.getElementById('lotName').value = '';
+                document.getElementById('lotLat').value = '';
+                document.getElementById('lotLng').value = '';
+                document.getElementById('lotRate').value = '';
+            }
+        }
+
+        function closeLotDialog() {
+            document.getElementById('lotDialogOverlay').classList.add('hidden');
+            document.getElementById('lotDialog').classList.add('hidden');
+        }
+    </script>
+}
